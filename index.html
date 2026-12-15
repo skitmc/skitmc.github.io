@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="SKIT's gaming portfolio: Minecraft, competitive games, and projects.">
+  <title>SKIT | Gaming Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050505;
+      --panel: #101010;
+      --panel-light: #161616;
+      --line: rgba(255,255,255,.09);
+      --text: #f5f5f5;
+      --muted: #9c9c9c;
+      --red: #ff0000;
+      --red-light: #ff4141;
+      --red-wash: rgba(255,0,0,.12);
+      --width: 1050px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(255,0,0,.2), transparent 48%),
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 42px 42px, 42px 42px, auto;
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(var(--width), calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      padding: 15px 20px 0;
+      pointer-events: none;
+    }
+    .nav {
+      width: min(940px, 100%);
+      min-height: 60px;
+      margin-inline: auto;
+      padding: 8px 10px 8px 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(13,13,13,.88);
+      box-shadow: 0 16px 42px rgba(0,0,0,.5);
+      backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: .98rem;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .brand-mark {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ff3b3b, #9b0000);
+      box-shadow: 0 0 22px rgba(255,0,0,.28);
+      font-size: .78rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 3px; margin: 0; padding: 0; list-style: none; }
+    .nav-links button {
+      padding: 9px 11px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+    .nav-links button:hover, .nav-links button[aria-current="page"] { background: rgba(255,255,255,.08); color: #fff; }
+    .nav-links button[aria-current="page"] { box-shadow: inset 0 -2px var(--red); }
+    .menu-button {
+      display: none;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      cursor: pointer;
+    }
+
+    main { min-height: calc(100svh - 150px); }
+    .page { display: none; padding: 54px 0 42px; }
+    .page.active { display: block; animation: page-in .38s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes page-in { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: translateY(0); } }
+    .home-page { padding-top: clamp(42px, 8vh, 85px); }
+    .home-hero { position: relative; isolation: isolate; max-width: 760px; margin: 0 auto 34px; text-align: center; }
+    .home-hero::before {
+      position: absolute;
+      z-index: -1;
+      top: -55px;
+      left: 50%;
+      width: min(460px, 100vw);
+      height: 260px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255,0,0,.2), rgba(160,0,0,.07) 42%, transparent 72%);
+      filter: blur(9px);
+      content: "";
+      animation: hero-glow 5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes hero-glow { to { opacity: .58; transform: translateX(-50%) scale(1.13); } }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #ff6969;
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .home-hero h1 {
+      margin: 19px 0 12px;
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      line-height: .96;
+      letter-spacing: -.085em;
+      font-weight: 800;
+    }
+    .red-text {
+      background: linear-gradient(100deg, #ff5555, #ff0000 65%, #bd0000);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .home-hero p { max-width: 510px; margin: 0 auto; color: #b7b7b7; font-size: .94rem; line-height: 1.75; }
+    .hub-label { margin: 0 0 12px; color: #777; font-size: .66rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+
+    .featured {
+      position: relative;
+      min-height: 248px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: clamp(25px, 5vw, 44px);
+      border: 1px solid rgba(255,0,0,.34);
+      border-radius: 22px;
+      background: linear-gradient(110deg, rgba(35,0,0,.96), rgba(15,9,9,.94) 56%, #090909);
+      box-shadow: 0 22px 65px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.04);
+      isolation: isolate;
+    }
+    .featured::before {
+      position: absolute;
+      z-index: -1;
+      top: -165px;
+      right: -25px;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,0,0,.27), transparent 67%);
+      content: "";
+      animation: glow-drift 7s ease-in-out infinite alternate;
+    }
+    .featured::after {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      right: 9%;
+      width: 140px;
+      height: 140px;
+      transform: translateY(-50%) rotate(-14deg);
+      border: 1px solid rgba(255,0,0,.24);
+      border-radius: 42px;
+      box-shadow: 0 0 0 15px rgba(255,0,0,.035), 0 0 65px rgba(255,0,0,.12), inset 0 0 35px rgba(255,0,0,.08);
+      content: "";
+      pointer-events: none;
+    }
+    @keyframes glow-drift { to { transform: translate(-45px, 35px) scale(1.13); opacity: .65; } }
+    .featured-copy { max-width: 565px; }
+    .featured h2 { margin: 11px 0 9px; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.065em; }
+    .featured p { max-width: 480px; margin: 0; color: #c1bdbd; font-size: .84rem; line-height: 1.7; }
+    .featured-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--red);
+      color: white;
+      font-size: .74rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255,0,0,.22);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .featured-go:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,0,0,.36); }
+    .slide-controls { display: flex; align-items: center; gap: 7px; margin-top: 17px; }
+    .slide-dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: #555;
+      cursor: pointer;
+      transition: width .2s, background .2s;
+    }
+    .slide-dot.active { width: 22px; background: var(--red); }
+    .slide-arrows { display: flex; gap: 7px; margin-left: auto; }
+    .slide-arrow {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      background: rgba(0,0,0,.3);
+      color: #ddd;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .slide-arrow:hover { border-color: var(--red); background: rgba(255,0,0,.12); }
+
+    .hub-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
+    .hub-card {
+      min-height: 105px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(145deg, #131313, #0b0b0b);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    .hub-card:hover { transform: translateY(-3px); border-color: rgba(255,0,0,.5); background: linear-gradient(145deg, #1d1010, #0d0b0b); }
+    .hub-card-icon { display: block; margin-bottom: 11px; color: #ff4d4d; font-size: 1rem; }
+    .hub-card strong { display: block; font-size: .77rem; }
+    .hub-card small { display: block; margin-top: 3px; color: var(--muted); font-size: .64rem; }
+
+    .page-heading { margin: 0 auto 23px; text-align: center; }
+    .page-heading h1 { margin: 10px 0 7px; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -.075em; }
+    .page-heading p { max-width: 520px; margin: 0 auto; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .grid { display: grid; gap: 13px; }
+    .card {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(22,22,22,.96), rgba(12,12,12,.96));
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(255,0,0,.32); box-shadow: 0 15px 34px rgba(0,0,0,.25); }
+    .card h2, .card h3 { margin: 11px 0 6px; font-size: 1rem; letter-spacing: -.035em; }
+    .card p { margin: 0; color: var(--muted); font-size: .79rem; line-height: 1.7; }
+    .icon-box {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid rgba(255,0,0,.22);
+      border-radius: 12px;
+      background: var(--red-wash);
+      color: #ff5b5b;
+      font-weight: 800;
+    }
+    .player-layout { grid-template-columns: 1.15fr .85fr; }
+    .identity { display: flex; align-items: center; gap: 17px; }
+    .mc-head {
+      width: 76px;
+      height: 76px;
+      border: 1px solid rgba(255,0,0,.4);
+      border-radius: 17px;
+      background: #151515;
+      object-fit: cover;
+    }
+    .identity h2 { margin: 0 0 3px; font-size: 1.55rem; }
+    .identity p { margin: 0; }
+    .profile-links { display: grid; gap: 9px; margin-top: 18px; }
+    .profile-link, .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255,255,255,.025);
+      font-size: .75rem;
+      transition: border-color .2s, background .2s;
+    }
+    .profile-link:hover, .social-link:hover { border-color: rgba(255,0,0,.42); background: var(--red-wash); }
+    .profile-link span:first-child, .social-link span:first-child { color: #eee; font-weight: 700; }
+    .profile-link span:last-child, .social-link span:last-child { color: var(--muted); }
+    .mini-stats { grid-template-columns: repeat(3, 1fr); margin-top: 13px; }
+    .mini-stat { text-align: center; }
+    .mini-stat strong { display: block; color: #ff6a6a; font-size: 1.2rem; letter-spacing: -.04em; }
+    .mini-stat span { display: block; margin-top: 4px; color: var(--muted); font-size: .66rem; }
+    .games-grid { grid-template-columns: repeat(3, 1fr); }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--red-wash);
+      color: #ff7070;
+      font-size: .59rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .hours { color: var(--muted); font-size: .65rem; }
+    .game-card h2 { margin-top: 19px; font-size: 1.13rem; }
+    .card-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 17px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.07); color: var(--muted); font-size: .66rem; }
+    .card-foot strong { color: #e6e6e6; text-align: right; }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); margin-top: 13px; }
+    .stat-card { text-align: center; }
+    .stat-card strong { display: block; font-size: clamp(1.3rem, 4vw, 2rem); letter-spacing: -.06em; }
+    .stat-card span { display: block; margin-top: 5px; color: var(--muted); font-size: .67rem; }
+    .project-card { min-height: 200px; }
+    .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .project-card h2 { margin-top: 17px; font-size: 1.35rem; }
+    .project-card .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 19px; }
+    .text-link { color: #ff7474; font-size: .73rem; font-weight: 800; }
+    .text-link:hover { color: white; }
+    .activity-list { display: grid; gap: 11px; max-width: 750px; margin: auto; }
+    .activity-card { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 17px; }
+    .activity-label { color: #ff6a6a; font-size: .62rem; font-weight: 800; letter-spacing: .11em; }
+    .activity-card h2 { margin: 0 0 4px; font-size: .9rem; }
+    .activity-card p { margin: 0; }
+    .social-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: auto; }
+    .social-link { min-height: 82px; justify-content: flex-start; padding: 15px; }
+    .social-link .icon-box { flex: 0 0 39px; }
+    .social-copy { flex: 1; }
+    .social-copy strong { display: block; font-size: .83rem; }
+    .social-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: .67rem; }
+    .social-arrow { color: #777; }
+    .back-home { display: flex; justify-content: center; margin-top: 23px; }
+    .back-home button {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.035);
+      color: #ccc;
+      font-size: .7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .back-home button:hover { border-color: rgba(255,0,0,.4); color: white; }
+    .footer { display: flex; justify-content: space-between; gap: 15px; padding: 18px 0 23px; border-top: 1px solid var(--line); color: #777; font-size: .66rem; }
+    :focus-visible { outline: 2px solid #ff5b5b; outline-offset: 3px; }
+
+    body.intro-active { overflow: hidden; }
+    .intro-screen[hidden], #portfolio[hidden] { display: none !important; }
+    .intro-screen {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 20px clamp(16px, 5vw, 64px);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255,0,0,.13), transparent 49%),
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        #050505;
+      background-size: auto, 42px 42px, 42px 42px, auto;
+    }
+    .intro-top, .intro-bottom { z-index: 1; display: flex; width: min(1120px, 100%); align-items: center; justify-content: space-between; gap: 16px; margin-inline: auto; }
+    .intro-brand { display: inline-flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 800; letter-spacing: .04em; }
+    .intro-brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; background: linear-gradient(145deg, #ff3b3b, #9b0000); box-shadow: 0 0 22px rgba(255,0,0,.28); font-size: .72rem; }
+    .intro-count { color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
+    .intro-count span { color: #717171; font-weight: 600; }
+    .intro-skip, .intro-control {
+      display: inline-flex;
+      min-height: 41px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      color: #ddd;
+      font-size: .72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, transform .2s, opacity .2s;
+    }
+    .intro-skip:hover, .intro-control:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(255,0,0,.45); background: rgba(255,0,0,.1); }
+    .intro-control:disabled { opacity: .35; cursor: default; }
+    .intro-stage { display: flex; width: min(1120px, 100%); flex: 1; align-items: center; overflow: hidden; margin: 0 auto; }
+    .intro-track { display: flex; width: 500%; flex: 0 0 500%; align-items: stretch; transform: translate3d(0,0,0); transition: transform .62s cubic-bezier(.22,.75,.22,1); }
+    .intro-slide { display: flex; flex: 0 0 20%; width: 20%; min-width: 0; align-items: center; justify-content: center; padding: 24px; }
+    .intro-card {
+      position: relative;
+      display: flex;
+      width: min(850px, 100%);
+      min-height: min(600px, 72vh);
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      padding: clamp(26px, 6vw, 66px);
+      border: 1px solid rgba(255,0,0,.25);
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(28,5,5,.96), rgba(13,13,13,.97) 60%, rgba(9,9,9,.98));
+      box-shadow: 0 28px 90px rgba(0,0,0,.52), inset 0 1px rgba(255,255,255,.05);
+    }
+    .intro-card::after {
+      position: absolute;
+      top: -110px;
+      right: -85px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(255,0,0,.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px rgba(255,0,0,.025), 0 0 80px rgba(255,0,0,.1);
+      content: "";
+      pointer-events: none;
+    }
+    .intro-kicker { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; color: #ff6868; font-size: .67rem; font-weight: 800; letter-spacing: .18em; }
+    .intro-number { position: absolute; right: 28px; bottom: -34px; color: rgba(255,255,255,.025); font-size: clamp(9rem, 24vw, 18rem); font-weight: 800; line-height: 1; letter-spacing: -.1em; pointer-events: none; }
+    .intro-card h1 { position: relative; z-index: 1; max-width: 720px; margin: 18px 0 13px; font-size: clamp(2.65rem, 8vw, 6.1rem); line-height: .98; letter-spacing: -.08em; }
+    .intro-card > p { position: relative; z-index: 1; max-width: 590px; margin: 0; color: #bdbdbd; font-size: clamp(.88rem, 2vw, 1.03rem); line-height: 1.8; }
+    .intro-facts { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 700px; margin-top: 28px; }
+    .intro-fact { padding: 13px 10px 0 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .intro-fact strong { display: block; font-size: .95rem; }
+    .intro-fact span { display: block; margin-top: 5px; color: var(--muted); font-size: .7rem; }
+    .intro-profile { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; margin-top: 15px; }
+    .intro-avatar { width: 66px; height: 66px; border: 1px solid rgba(255,0,0,.45); border-radius: 15px; background: #151515; object-fit: cover; }
+    .intro-profile strong { display: block; font-size: 1.1rem; }
+    .intro-profile span { display: block; margin-top: 3px; color: var(--muted); font-size: .74rem; }
+    .intro-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 9px;
+      margin-top: 22px;
+      padding: 11px 15px;
+      border: 1px solid rgba(255,0,0,.4);
+      border-radius: 10px;
+      background: rgba(255,0,0,.12);
+      color: #fff;
+      font-size: .74rem;
+      font-weight: 800;
+      transition: background .2s, transform .2s;
+    }
+    .intro-link:hover { transform: translateY(-2px); background: rgba(255,0,0,.22); }
+    .intro-socials { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
+    .intro-socials a { padding: 9px 12px; border: 1px solid rgba(255,255,255,.11); border-radius: 9px; background: rgba(255,255,255,.04); color: #eee; font-size: .71rem; font-weight: 700; transition: border-color .2s, background .2s; }
+    .intro-socials a:hover { border-color: rgba(255,0,0,.45); background: rgba(255,0,0,.12); }
+    .intro-bottom { padding-top: 10px; padding-bottom: 5px; }
+    .intro-progress { display: flex; align-items: center; gap: 8px; }
+    .intro-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 20px; background: #484848; cursor: pointer; transition: width .25s, background .25s; }
+    .intro-dot[aria-current="step"] { width: 25px; background: var(--red); box-shadow: 0 0 15px rgba(255,0,0,.48); }
+    .intro-timebar { width: 48px; height: 2px; transform: scaleX(0); transform-origin: left center; background: #ff3939; }
+    @keyframes intro-countdown { to { transform: scaleX(1); } }
+    .intro-project-title { display: inline-block; font-size: clamp(2rem, 7.8vw, 5rem); letter-spacing: -.075em; overflow-wrap: anywhere; }
+    .intro-actions { display: flex; gap: 8px; }
+    #intro-next { border-color: rgba(255,0,0,.35); background: var(--red); color: #fff; }
+    #intro-next:hover:not(:disabled) { background: #d90000; }
+
+    @media (max-width: 800px) {
+      .nav-links button { padding-inline: 8px; font-size: .68rem; }
+      .hub-grid { grid-template-columns: repeat(3, 1fr); }
+      .player-layout { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: 1fr; }
+      .activity-card { grid-template-columns: 105px 1fr; }
+      .activity-card .text-link { grid-column: 2; }
+    }
+    @media (max-width: 620px) {
+      .intro-screen { padding: 12px 10px; }
+      .intro-stage { flex: 1; min-height: 0; }
+      .intro-slide { padding: 11px; }
+      .intro-card { min-height: min(480px, 68svh); padding: 25px 20px; border-radius: 19px; }
+      .intro-card h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
+      .intro-card > p { font-size: .83rem; }
+      .intro-facts { gap: 6px; margin-top: 22px; }
+      .intro-fact { padding: 10px 7px 0 0; }
+      .intro-fact strong { font-size: .72rem; }
+      .intro-fact span { font-size: .59rem; }
+      .intro-number { right: 12px; bottom: -20px; }
+      .intro-bottom { gap: 8px; }
+      .intro-progress { gap: 5px; }
+      .intro-dot { width: 7px; height: 7px; }
+      .intro-dot[aria-current="step"] { width: 18px; }
+      .intro-skip, .intro-control { min-height: 38px; padding-inline: 11px; font-size: .66rem; }
+      .shell { width: min(var(--width), calc(100% - 30px)); }
+      .topbar { padding: 9px 10px 0; }
+      .nav { min-height: 54px; padding: 7px 8px 7px 12px; gap: 8px; }
+      .menu-button { display: grid; flex: 0 0 38px; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: rgba(13,13,13,.98);
+        box-shadow: 0 16px 35px rgba(0,0,0,.48);
+      }
+      .nav-links.open { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .nav-links button { width: 100%; padding: 11px; border-radius: 10px; font-size: .77rem; text-align: left; }
+      .page { padding: 35px 0 30px; }
+      .home-page { padding-top: 18px; padding-bottom: 12px; }
+      .home-hero { margin-bottom: 13px; }
+      .home-hero h1 { font-size: clamp(3rem, 15vw, 4.7rem); }
+      .home-hero p { font-size: .83rem; }
+      .featured { min-height: 185px; padding: 14px; }
+      .featured::before { right: -180px; }
+      .featured::after { right: -35px; width: 105px; height: 105px; }
+      .featured h2 { font-size: 1.85rem; }
+      .featured p { font-size: .75rem; }
+      .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .hub-card { min-height: 67px; padding: 8px; }
+      .hub-card-icon { margin-bottom: 4px; }
+      .hub-card strong { font-size: .67rem; }
+      .hub-card small { display: none; }
+      .page-heading { margin-bottom: 19px; }
+      .page-heading p { font-size: .77rem; }
+      .card { padding: 17px; }
+      .games-grid, .social-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .game-card { padding: 13px 15px; }
+      .game-card h2 { margin: 10px 0 4px; }
+      .game-card .card-foot { margin-top: 10px; padding-top: 8px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .activity-card { grid-template-columns: 1fr; gap: 7px; }
+      .activity-card .text-link { grid-column: auto; }
+      .footer { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="intro-active">
+  <section class="intro-screen" id="intro" aria-label="SKIT introduction">
+    <div class="intro-top">
+      <div class="intro-brand"><span class="intro-brand-mark" aria-hidden="true">S</span> SKIT</div>
+      <div class="intro-count" aria-live="polite"><span id="intro-count-current">01</span> <span>/ 05</span></div>
+      <button class="intro-skip" id="intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+    </div>
+
+    <div class="intro-stage" id="intro-stage">
+      <div class="intro-track" id="intro-track">
+        <section class="intro-slide" aria-label="Page 1 of 5: About me">
+          <div class="intro-card">
+            <span class="intro-kicker">01 &nbsp; / &nbsp; ABOUT ME</span>
+            <h1>HEY, I'M <span class="red-text">SKIT.</span></h1>
+            <p>Minecraft player, competitive gamer, and creator of SpearMaceGen. I like a good challenge—and building things of my own.</p>
+            <span class="intro-number" aria-hidden="true">01</span>
+          </div>
+        </section>
+        <section class="intro-slide" aria-label="Page 2 of 5: Games">
+          <div class="intro-card">
+            <span class="intro-kicker">02 &nbsp; / &nbsp; WHAT I PLAY</span>
+            <h1>Games are <span class="red-text">my thing.</span></h1>
+            <p>These are the games I spend the most time in.</p>
+            <div class="intro-facts">
+              <div class="intro-fact"><strong>Minecraft</strong><span>1,200+ hours · PvP &amp; builds</span></div>
+              <div class="intro-fact"><strong>Fortnite</strong><span>450+ hours · Diamond II peak</span></div>
+              <div class="intro-fact"><strong>Roblox</strong><span>600+ hours · Active weekly</span></div>
+            </div>
+            <span class="intro-number" aria-hidden="true">02</span>
+          </div>
+        </section>
+        <section class="intro-slide" aria-label="Page 3 of 5: Player profile">
+          <div class="intro-card">
+            <span class="intro-kicker">03 &nbsp; / &nbsp; PLAYER PROFILE</span>
+            <h1>In game, I'm <span class="red-text">Skitxoe.</span></h1>
+            <p>Minecraft Java &amp; Bedrock player. Based in EST / NA.</p>
+            <div class="intro-profile">
+              <img class="intro-avatar" src="https://mc-heads.net/avatar/Skitxoe/128" alt="Minecraft avatar for Skitxoe" width="66" height="66" onerror="this.hidden=true">
+              <div><strong>Skitxoe</strong><span>Minecraft username</span></div>
+            </div>
+            <a class="intro-link" href="https://pvphq.com/player/252a162c-a416-4686-98c1-ac360a4295a8" target="_blank" rel="noopener noreferrer">Open my PvPHQ profile <span aria-hidden="true">↗</span></a>
+            <span class="intro-number" aria-hidden="true">03</span>
+          </div>
+        </section>
+        <section class="intro-slide" aria-label="Page 4 of 5: Current project">
+          <div class="intro-card">
+            <span class="intro-kicker">04 &nbsp; / &nbsp; CURRENT PROJECT</span>
+            <h1>My project:<br><span class="red-text intro-project-title">SpearMaceGen</span></h1>
+            <p>A Minecraft Gen server project I'm working on. Check out the site to see what it's all about.</p>
+            <a class="intro-link" href="https://spearmacegen.github.io/" target="_blank" rel="noopener noreferrer">Visit SpearMaceGen <span aria-hidden="true">↗</span></a>
+            <span class="intro-number" aria-hidden="true">04</span>
+          </div>
+        </section>
+        <section class="intro-slide" aria-label="Page 5 of 5: Find me online">
+          <div class="intro-card">
+            <span class="intro-kicker">05 &nbsp; / &nbsp; FIND ME ONLINE</span>
+            <h1>Catch you <span class="red-text">out there.</span></h1>
+            <p>Videos, streams, games, or just say hi.</p>
+            <div class="intro-socials">
+              <a href="https://www.youtube.com/@skitmc1" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+              <a href="https://www.twitch.tv/skitmc1" target="_blank" rel="noopener noreferrer">Twitch ↗</a>
+              <a href="https://www.roblox.com/users/4042777977/profile" target="_blank" rel="noopener noreferrer">Roblox ↗</a>
+              <a href="https://discord.com/users/1534596165629251676" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+            </div>
+            <span class="intro-number" aria-hidden="true">05</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="intro-bottom">
+      <button class="intro-control" id="intro-back" type="button" disabled><span aria-hidden="true">←</span> Back</button>
+      <div class="intro-progress" aria-label="Choose an introduction page">
+        <button class="intro-dot" type="button" data-intro-slide="0" aria-label="Go to page 1" aria-current="step"></button>
+        <button class="intro-dot" type="button" data-intro-slide="1" aria-label="Go to page 2"></button>
+        <button class="intro-dot" type="button" data-intro-slide="2" aria-label="Go to page 3"></button>
+        <button class="intro-dot" type="button" data-intro-slide="3" aria-label="Go to page 4"></button>
+        <button class="intro-dot" type="button" data-intro-slide="4" aria-label="Go to page 5"></button>
+        <span class="intro-timebar" id="intro-timebar" aria-hidden="true"></span>
+      </div>
+      <button class="intro-control" id="intro-next" type="button">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <div id="portfolio" hidden>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Main navigation">
+      <button class="brand" type="button" data-page="home" aria-label="Go to home">
+        <span class="brand-mark" aria-hidden="true">S</span><span>SKIT</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><button type="button" data-page="home">Home</button></li>
+        <li><button type="button" data-page="player">Player</button></li>
+        <li><button type="button" data-page="games">Games</button></li>
+        <li><button type="button" data-page="projects">Projects</button></li>
+        <li><button type="button" data-page="activity">Activity</button></li>
+        <li><button type="button" data-page="socials">Socials</button></li>
+      </ul>
+      <button class="menu-button" type="button" aria-label="Open navigation menu" aria-controls="nav-links" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="page home-page active" data-view="home" aria-labelledby="home-title">
+      <header class="home-hero">
+        <h1 id="home-title">HEY, I'M <span class="red-text">SKIT</span></h1>
+        <p>Minecraft player, competitive gamer, and creator of SpearMaceGen.</p>
+      </header>
+
+      <p class="hub-label">Featured project</p>
+      <article class="featured" aria-live="polite">
+        <div class="featured-copy">
+          <span class="eyebrow" id="slide-kicker">CURRENT PROJECT</span>
+          <h2 id="slide-title">SpearMaceGen</h2>
+          <p id="slide-description">A Minecraft Gen server project I'm building. Open the project page to check it out.</p>
+          <button class="featured-go" id="slide-open" type="button">Explore project <span aria-hidden="true">→</span></button>
+          <div class="slide-controls" aria-label="Featured destinations">
+            <button class="slide-dot active" type="button" data-slide="0" aria-label="Show SpearMaceGen"></button>
+            <button class="slide-dot" type="button" data-slide="1" aria-label="Show player profile"></button>
+            <button class="slide-dot" type="button" data-slide="2" aria-label="Show recent activity"></button>
+            <button class="slide-dot" type="button" data-slide="3" aria-label="Show socials"></button>
+            <span class="slide-arrows">
+              <button class="slide-arrow" id="slide-prev" type="button" aria-label="Previous featured destination">‹</button>
+              <button class="slide-arrow" id="slide-next" type="button" aria-label="Next featured destination">›</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <div style="display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 11px">
+        <div><p class="hub-label" style="margin-bottom:4px">Explore</p><strong style="font-size:.88rem">My pages</strong></div>
+      </div>
+      <div class="hub-grid">
+        <button class="hub-card" type="button" data-page="player"><span class="hub-card-icon" aria-hidden="true">◈</span><strong>Player profile</strong><small>Skitxoe · PvPHQ</small></button>
+        <button class="hub-card" type="button" data-page="games"><span class="hub-card-icon" aria-hidden="true">▦</span><strong>Games &amp; stats</strong><small>What I play</small></button>
+        <button class="hub-card" type="button" data-page="projects"><span class="hub-card-icon" aria-hidden="true">⚒</span><strong>Projects</strong><small>What I'm building</small></button>
+        <button class="hub-card" type="button" data-page="activity"><span class="hub-card-icon" aria-hidden="true">↗</span><strong>Recent activity</strong><small>Latest updates</small></button>
+        <button class="hub-card" type="button" data-page="socials"><span class="hub-card-icon" aria-hidden="true">◎</span><strong>Socials</strong><small>Find me online</small></button>
+      </div>
+    </section>
+
+    <section class="page" data-view="player" aria-labelledby="player-title" hidden>
+      <header class="page-heading"><span class="eyebrow">Player profile</span><h1 id="player-title">Meet <span class="red-text">Skitxoe.</span></h1><p>My gaming identity, Minecraft profile, and ranked player page.</p></header>
+      <div class="grid player-layout">
+        <article class="card">
+          <div class="identity">
+            <img class="mc-head" src="https://mc-heads.net/avatar/Skitxoe/192" alt="Minecraft avatar for Skitxoe" width="76" height="76" onerror="this.hidden=true">
+            <div><h2>Skitxoe</h2><p>Minecraft username · Java &amp; Bedrock</p></div>
+          </div>
+          <div class="profile-links">
+            <a class="profile-link" href="https://pvphq.com/player/252a162c-a416-4686-98c1-ac360a4295a8" target="_blank" rel="noopener noreferrer"><span>PvPHQ ranked profile</span><span>Open profile ↗</span></a>
+            <a class="profile-link" href="https://discord.com/users/1534596165629251676" target="_blank" rel="noopener noreferrer"><span>Discord</span><span>skitmc_ ↗</span></a>
+            <a class="profile-link" href="https://www.roblox.com/users/4042777977/profile" target="_blank" rel="noopener noreferrer"><span>Roblox</span><span>Player profile ↗</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="eyebrow">A bit about me</span>
+          <h2>Player first. Builder always.</h2>
+          <p>I spend my time playing competitive games, building Minecraft worlds, and making projects with friends. I enjoy a good challenge and creating something from scratch.</p>
+          <div class="grid mini-stats">
+            <div class="card mini-stat"><strong>PC</strong><span>Platform</span></div>
+            <div class="card mini-stat"><strong>EST / NA</strong><span>Region</span></div>
+            <div class="card mini-stat"><strong>PvP</strong><span>Favorite mode</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="back-home"><button type="button" data-page="home">← Back to hub</button></div>
+    </section>
+
+    <section class="page" data-view="games" aria-labelledby="games-title" hidden>
+      <header class="page-heading"><span class="eyebrow">Currently playing</span><h1 id="games-title">Games &amp; <span class="red-text">stats.</span></h1><p>My current rotation and a few gaming milestones.</p></header>
+      <div class="grid games-grid">
+        <article class="card game-card"><div class="game-top"><span class="pill">Sandbox · PvP</span><span class="hours">1,200+ hrs</span></div><h2>Minecraft</h2><p>Bedwars, Skyblock, custom SMPs, and building projects.</p><div class="card-foot"><span>Current focus</span><strong>Hypixel &amp; custom SMP</strong></div></article>
+        <article class="card game-card"><div class="game-top"><span class="pill">Battle royale</span><span class="hours">450+ hrs</span></div><h2>Fortnite</h2><p>Zero Build squads, ranked climbs, and creative box fights.</p><div class="card-foot"><span>Peak rank</span><strong>Diamond II</strong></div></article>
+        <article class="card game-card"><div class="game-top"><span class="pill">Platform · action</span><span class="hours">600+ hrs</span></div><h2>Roblox</h2><p>Competitive arena games, obbies, and rare badge hunting.</p><div class="card-foot"><span>Playing</span><strong>Active weekly</strong></div></article>
+      </div>
+      <div class="grid stats-grid">
+        <article class="card stat-card"><strong>2,250+</strong><span>Total gaming hours</span></article>
+        <article class="card stat-card"><strong>1,200+</strong><span>Minecraft hours</span></article>
+        <article class="card stat-card"><strong>450+</strong><span>Fortnite hours</span></article>
+        <article class="card stat-card"><strong class="red-text">TOP 5%</strong><span>Peak competitive tier</span></article>
+      </div>
+      <div class="back-home"><button type="button" data-page="home">← Back to hub</button></div>
+    </section>
+
+    <section class="page" data-view="projects" aria-labelledby="projects-title" hidden>
+      <header class="page-heading"><span class="eyebrow">Things I'm building</span><h1 id="projects-title">My <span class="red-text">projects.</span></h1><p>Current builds, Minecraft servers, and ideas in progress.</p></header>
+      <div class="grid projects-grid">
+        <article class="card project-card">
+          <div class="game-top"><span class="pill">Minecraft · Gen server</span><span class="hours">Current project</span></div>
+          <h2>SpearMaceGen</h2>
+          <p>A Minecraft Gen server project I'm working on. Visit the site to see more.</p>
+          <div class="project-footer"><span class="hours">Server · Community · Minecraft</span><a class="text-link" href="https://spearmacegen.github.io/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div>
+        </article>
+        <article class="card project-card">
+          <div class="game-top"><span class="pill">Up next</span><span class="hours">In progress</span></div>
+          <h2>More soon</h2>
+          <p>More builds, worlds, and experiments will show up here as they take shape.</p>
+          <div class="project-footer"><span class="hours">Builds · Redstone · Creative</span></div>
+        </article>
+      </div>
+      <div class="back-home"><button type="button" data-page="home">← Back to hub</button></div>
+    </section>
+
+    <section class="page" data-view="activity" aria-labelledby="activity-title" hidden>
+      <header class="page-heading"><span class="eyebrow">What's happening</span><h1 id="activity-title">Recent <span class="red-text">activity.</span></h1><p>Projects and player profiles I'm spending time on.</p></header>
+      <div class="activity-list">
+        <article class="card activity-card"><span class="activity-label">CURRENT PROJECT</span><div><h2>SpearMaceGen</h2><p>Working on my Minecraft Gen server project.</p></div><a class="text-link" href="https://spearmacegen.github.io/" target="_blank" rel="noopener noreferrer">Open project ↗</a></article>
+        <article class="card activity-card"><span class="activity-label">PLAYER PROFILE</span><div><h2>Skitxoe</h2><p>Minecraft player identity and PvPHQ ranked profile.</p></div><a class="text-link" href="https://pvphq.com/player/252a162c-a416-4686-98c1-ac360a4295a8" target="_blank" rel="noopener noreferrer">View PvPHQ ↗</a></article>
+        <article class="card activity-card"><span class="activity-label">UP NEXT</span><div><h2>More updates soon</h2><p>New projects and milestones will be posted here.</p></div></article>
+      </div>
+      <div class="back-home"><button type="button" data-page="home">← Back to hub</button></div>
+    </section>
+
+    <section class="page" data-view="socials" aria-labelledby="socials-title" hidden>
+      <header class="page-heading"><span class="eyebrow">Around the web</span><h1 id="socials-title">Find me <span class="red-text">online.</span></h1><p>Follow along, check out what I'm making, or say hi.</p></header>
+      <div class="grid social-grid">
+        <a class="social-link" href="https://www.youtube.com/@skitmc1" target="_blank" rel="noopener noreferrer"><span class="icon-box" aria-hidden="true">▶</span><span class="social-copy"><strong>YouTube</strong><small>@skitmc1</small></span><span class="social-arrow">↗</span></a>
+        <a class="social-link" href="https://www.twitch.tv/skitmc1" target="_blank" rel="noopener noreferrer"><span class="icon-box" aria-hidden="true">◉</span><span class="social-copy"><strong>Twitch</strong><small>skitmc1</small></span><span class="social-arrow">↗</span></a>
+        <a class="social-link" href="https://www.roblox.com/users/4042777977/profile" target="_blank" rel="noopener noreferrer"><span class="icon-box" aria-hidden="true">▦</span><span class="social-copy"><strong>Roblox</strong><small>Player profile</small></span><span class="social-arrow">↗</span></a>
+        <a class="social-link" href="https://discord.com/users/1534596165629251676" target="_blank" rel="noopener noreferrer"><span class="icon-box" aria-hidden="true">◈</span><span class="social-copy"><strong>Discord</strong><small>Open my profile</small></span><span class="social-arrow">↗</span></a>
+      </div>
+      <div class="back-home"><button type="button" data-page="home">← Back to hub</button></div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><span>© <span id="year"></span> SKIT</span><span>Gaming portfolio</span></footer>
+  </div>
+
+  <script>
+    const pages = [...document.querySelectorAll("[data-view]")];
+    const pageButtons = [...document.querySelectorAll("[data-page]")];
+    const navLinks = document.querySelector(".nav-links");
+    const menuButton = document.querySelector(".menu-button");
+    const portfolio = document.querySelector("#portfolio");
+    const intro = document.querySelector("#intro");
+    const introSlides = [...document.querySelectorAll(".intro-slide")];
+    const introTrack = document.querySelector("#intro-track");
+    const slides = [
+      { page: "projects", kicker: "CURRENT PROJECT", title: "SpearMaceGen", description: "A Minecraft Gen server project I'm building. Open the project page to check it out.", action: "Explore project" },
+      { page: "player", kicker: "PLAYER PROFILE", title: "Skitxoe", description: "My Minecraft player profile and PvPHQ ranked page.", action: "View player profile" },
+      { page: "activity", kicker: "RECENT ACTIVITY", title: "What's happening", description: "See what I'm working on and the profiles I'm playing on.", action: "See updates" },
+      { page: "socials", kicker: "CONNECT", title: "Find SKIT online", description: "Jump to my YouTube, Twitch, Roblox, or Discord profile.", action: "Open socials" }
+    ];
+    let activeSlide = 0;
+    let activeIntroSlide = 0;
+    let slideTimer;
+    let introTimer;
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+    }
+
+    function showIntroSlide(index) {
+      activeIntroSlide = Math.max(0, Math.min(introSlides.length - 1, index));
+      introTrack.style.transform = `translate3d(-${activeIntroSlide * 20}%,0,0)`;
+      introSlides.forEach((slide, slideIndex) => {
+        const inactive = slideIndex !== activeIntroSlide;
+        slide.setAttribute("aria-hidden", String(inactive));
+        slide.inert = inactive;
+      });
+      document.querySelector("#intro-count-current").textContent = String(activeIntroSlide + 1).padStart(2, "0");
+      document.querySelector("#intro-back").disabled = activeIntroSlide === 0;
+      document.querySelector("#intro-next").innerHTML = activeIntroSlide === introSlides.length - 1
+        ? 'Enter portfolio <span aria-hidden="true">→</span>'
+        : 'Next <span aria-hidden="true">→</span>';
+      document.querySelectorAll(".intro-dot").forEach((dot, dotIndex) => {
+        if (dotIndex === activeIntroSlide) dot.setAttribute("aria-current", "step");
+        else dot.removeAttribute("aria-current");
+      });
+      restartIntroTimer();
+    }
+
+    function restartIntroTimer() {
+      window.clearTimeout(introTimer);
+      const progress = document.querySelector("#intro-timebar");
+      progress.style.animation = "none";
+      void progress.offsetWidth;
+      if (intro.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      progress.style.animation = "intro-countdown 5s linear forwards";
+      introTimer = window.setTimeout(() => {
+        if (activeIntroSlide === introSlides.length - 1) finishIntro();
+        else showIntroSlide(activeIntroSlide + 1);
+      }, 5000);
+    }
+
+    function finishIntro() {
+      window.clearTimeout(introTimer);
+      intro.hidden = true;
+      portfolio.hidden = false;
+      document.body.classList.remove("intro-active");
+      showPage(location.hash.slice(1) || "home", false);
+      restartSlideTimer();
+    }
+
+    document.querySelector("#intro-next").addEventListener("click", () => {
+      if (activeIntroSlide === introSlides.length - 1) finishIntro();
+      else showIntroSlide(activeIntroSlide + 1);
+    });
+    document.querySelector("#intro-back").addEventListener("click", () => showIntroSlide(activeIntroSlide - 1));
+    document.querySelector("#intro-skip").addEventListener("click", finishIntro);
+    document.querySelectorAll(".intro-dot").forEach((dot) => {
+      dot.addEventListener("click", () => showIntroSlide(Number(dot.dataset.introSlide)));
+    });
+
+    let swipeStart = null;
+    document.querySelector("#intro-stage").addEventListener("pointerdown", (event) => {
+      swipeStart = event.target.closest("a, button") ? null : event.clientX;
+    });
+    document.querySelector("#intro-stage").addEventListener("pointerup", (event) => {
+      if (swipeStart === null) return;
+      const distance = event.clientX - swipeStart;
+      swipeStart = null;
+      if (distance < -55) showIntroSlide(activeIntroSlide + 1);
+      else if (distance > 55) showIntroSlide(activeIntroSlide - 1);
+    });
+
+    function showPage(name, updateHistory = true) {
+      const requested = pages.some((page) => page.dataset.view === name) ? name : "home";
+      pages.forEach((page) => {
+        const active = page.dataset.view === requested;
+        page.classList.toggle("active", active);
+        page.hidden = !active;
+      });
+      document.querySelectorAll(".nav-links [data-page]").forEach((button) => {
+        if (button.dataset.page === requested) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      closeMenu();
+      if (updateHistory && location.hash !== `#${requested}`) history.pushState({ page: requested }, "", `#${requested}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    pageButtons.forEach((button) => {
+      button.addEventListener("click", () => showPage(button.dataset.page));
+    });
+
+    menuButton.addEventListener("click", () => {
+      const open = menuButton.getAttribute("aria-expanded") !== "true";
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      navLinks.classList.toggle("open", open);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!intro.hidden) {
+        if (event.key === "ArrowRight") { event.preventDefault(); showIntroSlide(activeIntroSlide + 1); }
+        else if (event.key === "ArrowLeft") { event.preventDefault(); showIntroSlide(activeIntroSlide - 1); }
+        else if (event.key === "Escape") finishIntro();
+        return;
+      }
+      if (event.key === "Escape") closeMenu();
+    });
+
+    function renderSlide(index) {
+      activeSlide = (index + slides.length) % slides.length;
+      const slide = slides[activeSlide];
+      document.querySelector("#slide-kicker").textContent = slide.kicker;
+      document.querySelector("#slide-title").textContent = slide.title;
+      document.querySelector("#slide-description").textContent = slide.description;
+      document.querySelector("#slide-open").innerHTML = `${slide.action} <span aria-hidden="true">→</span>`;
+      document.querySelector("#slide-open").dataset.page = slide.page;
+      document.querySelectorAll(".slide-dot").forEach((dot, dotIndex) => {
+        dot.classList.toggle("active", dotIndex === activeSlide);
+        dot.setAttribute("aria-pressed", String(dotIndex === activeSlide));
+      });
+    }
+
+    function restartSlideTimer() {
+      window.clearInterval(slideTimer);
+      slideTimer = window.setInterval(() => {
+        if (!portfolio.hidden && document.querySelector('[data-view="home"]').classList.contains("active")) renderSlide(activeSlide + 1);
+      }, 6000);
+    }
+
+    document.querySelector("#slide-open").addEventListener("click", (event) => showPage(event.currentTarget.dataset.page));
+    document.querySelector("#slide-prev").addEventListener("click", () => { renderSlide(activeSlide - 1); restartSlideTimer(); });
+    document.querySelector("#slide-next").addEventListener("click", () => { renderSlide(activeSlide + 1); restartSlideTimer(); });
+    document.querySelectorAll(".slide-dot").forEach((dot) => {
+      dot.addEventListener("click", () => { renderSlide(Number(dot.dataset.slide)); restartSlideTimer(); });
+    });
+
+    window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home", false));
+    window.addEventListener("hashchange", () => showPage(location.hash.slice(1) || "home", false));
+    renderSlide(0);
+    showPage(location.hash.slice(1) || "home", false);
+    showIntroSlide(0);
+  </script>
+</body>
+</html>
